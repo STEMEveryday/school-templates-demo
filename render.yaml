@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: school-templates-demo
+    runtime: static
+    buildCommand: echo "No build required"
+    staticPublishPath: ./public
+    headers:
+      - path: /*
+        name: Content-Security-Policy
+        value: "frame-ancestors 'self' https://stemeveryday.com https://www.stemeveryday.com"
+      - path: /*
+        name: X-Robots-Tag
+        value: noindex

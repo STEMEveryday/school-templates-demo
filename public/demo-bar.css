@@ -1,0 +1,130 @@
+/* STEM Everyday demo bar. Loaded after each template stylesheet. */
+@font-face {
+  font-family: Montserrat;
+  src: url("/fonts/montserrat-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: Montserrat;
+  src: url("/fonts/montserrat-700.woff2") format("woff2");
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+html {
+  scroll-padding-top: 5.5rem;
+}
+
+.stem-demo-bar {
+  position: sticky;
+  top: 0;
+  z-index: 250;
+  background: #0F1B3D;
+  color: #fff;
+  font-family: Montserrat, "Segoe UI", system-ui, sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  border-bottom: 1px solid #24345c;
+}
+
+.stem-demo-bar *,
+.stem-demo-bar *::before,
+.stem-demo-bar *::after {
+  box-sizing: border-box;
+}
+
+.stem-demo-bar__inner {
+  width: min(1160px, calc(100% - 24px));
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  flex-wrap: wrap;
+  padding: 8px 0;
+  min-height: 44px;
+}
+
+.stem-demo-bar__label {
+  margin: 0;
+  color: #fff;
+  font-weight: 600;
+  font-size: inherit;
+  line-height: inherit;
+  font-family: inherit;
+}
+
+.stem-demo-bar__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  margin: 0;
+  padding: 0;
+}
+
+.stem-demo-bar a {
+  color: #fff;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: inherit;
+  line-height: 1.3;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  padding: 6px 2px;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.stem-demo-bar a:hover {
+  color: #fff;
+  text-decoration-thickness: 2px;
+}
+
+.stem-demo-bar a:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+.stem-demo-bar__more {
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+/* Keep the template skip link visible above the sticky bar when focused. */
+.skip:focus {
+  z-index: 400;
+  top: 8px;
+}
+
+/* Keep the original mobile menus usable: open panels should sit below the header. */
+@media (max-width: 760px) {
+  .site-header .nav {
+    top: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .stem-demo-bar {
+    font-size: 0.8125rem;
+  }
+
+  .stem-demo-bar__inner {
+    width: calc(100% - 20px);
+    padding: 7px 0 8px;
+    gap: 2px 10px;
+  }
+
+  .stem-demo-bar__label {
+    flex: 1 1 100%;
+  }
+
+  .stem-demo-bar a {
+    min-height: 36px;
+    padding: 6px 0;
+  }
+}
